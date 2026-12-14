@@ -2,10 +2,10 @@ import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.spring") version "2.4.21"
-    id("org.springframework.boot") version "4.1.1"
-    id("io.github.ben-manes.versions") version "0.66.0" // Gir kommandoen "./gradlew dependencyUpdates" som du kan be din AI bruke ved oppgradering av avhengigheter
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.spring") version "2.5.0"
+    id("org.springframework.boot") version "4.2.0"
+    id("io.github.ben-manes.versions") version "0.67.0" // Gir kommandoen "./gradlew dependencyUpdates" som du kan be din AI bruke ved oppgradering av avhengigheter
 }
 
 group = "no.nav.tag"
@@ -73,13 +73,13 @@ dependencies {
         }
         // kafka-clients drar inn sårbar lz4-java (4.2.1 gir 1.10.1, 4.2.2 gir 1.11.2, 4.3.1 gir 1.10.2).
         // Fjern når kafka-clients fra Spring Boot bruker lz4-java >= 1.11.4.
-        implementation("at.yawk.lz4:lz4-java:1.11.4") {
+        implementation("at.yawk.lz4:lz4-java:1.15.0") {
             because("CVE-2026-59949 og CVE-2026-106449 til CVE-2026-106453 i lz4-java fra kafka-clients")
         }
     }
     // Spring Boot 4.1.1 styrer Jackson 3.1.5, som har sårbarheter fikset i 3.1.7. Jackson-BOM-en holder
     // alle Jackson-modulene på samme versjon. Fjern når Spring Boot styrer Jackson >= 3.1.7.
-    implementation(platform("tools.jackson:jackson-bom:3.1.8")) {
+    implementation(platform("tools.jackson:jackson-bom:3.3.0")) {
         because("CVE-2026-91777, CVE-2026-91776, CVE-2026-83557, CVE-2026-68497 og CVE-2026-19032 i jackson-databind 3.1.5")
     }
 }
