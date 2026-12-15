@@ -1,5 +1,9 @@
 server:
   port: 9501
+  tomcat:
+    # Tomcat 11.0.27 (fra Spring Boot 4.2.0) godtar som standard maks 10 språk i Accept-Language,
+    # og nettlesere kan sende flere. Grensen beskytter mot DoS via lange headere, så vi hever taket i stedet for å fjerne det.
+    max-locale-count: 50
 
 management:
   endpoints.web:
