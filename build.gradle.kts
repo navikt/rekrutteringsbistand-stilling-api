@@ -60,17 +60,6 @@ dependencies {
     // en nyere versjon hvis Spring Boot eller andre avhengigheter ber om det.
     // Sjekk om de fortsatt trengs med: ./gradlew dependencyInsight --dependency <navn> --configuration runtimeClasspath
     constraints {
-        // Spring Boot 4.1.1 styrer Tomcat 11.0.24, som har kritiske sårbarheter fikset i 11.0.25.
-        // Alle Tomcat-modulene må ha samme versjon. Fjern når Spring Boot styrer Tomcat >= 11.0.25.
-        listOf(
-            "org.apache.tomcat.embed:tomcat-embed-core",
-            "org.apache.tomcat.embed:tomcat-embed-el",
-            "org.apache.tomcat.embed:tomcat-embed-websocket",
-        ).forEach { modul ->
-            implementation("$modul:11.0.26") {
-                because("CVE-2026-65905, CVE-2026-65182 og CVE-2026-68525 i Tomcat 11.0.24 fra Spring Boot 4.1.1")
-            }
-        }
         // kafka-clients drar inn sårbar lz4-java (4.2.1 gir 1.10.1, 4.2.2 gir 1.11.2, 4.3.1 gir 1.10.2).
         // Fjern når kafka-clients fra Spring Boot bruker lz4-java >= 1.11.4.
         implementation("at.yawk.lz4:lz4-java:1.15.0") {
