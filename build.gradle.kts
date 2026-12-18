@@ -43,13 +43,13 @@ dependencies {
     // Rapids & Rivers krever 9.0. Vi deklarerer samme versjon, så byggefila viser hva som faktisk kjører.
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
     implementation("tools.jackson.module:jackson-module-kotlin")
-    implementation("no.nav.security:token-validation-spring:7.1.5")
+    implementation("no.nav.security:token-validation-spring:7.1.7")
     implementation("com.github.navikt:rapids-and-rivers:2026120808331796715208")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.testcontainers:testcontainers-postgresql")
     testImplementation("org.wiremock:wiremock-standalone:3.13.2")
-    testImplementation("no.nav.security:token-validation-spring-test:7.1.5")
+    testImplementation("no.nav.security:token-validation-spring-test:7.1.7")
     testImplementation("org.springframework.boot:spring-boot-starter-webflux")
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
     testImplementation("org.awaitility:awaitility")
@@ -62,13 +62,13 @@ dependencies {
     constraints {
         // kafka-clients drar inn sårbar lz4-java (4.2.1 gir 1.10.1, 4.2.2 gir 1.11.2, 4.3.1 gir 1.10.2).
         // Fjern når kafka-clients fra Spring Boot bruker lz4-java >= 1.11.4.
-        implementation("at.yawk.lz4:lz4-java:1.15.0") {
+        implementation("at.yawk.lz4:lz4-java:1.16.0") {
             because("CVE-2026-59949 og CVE-2026-106449 til CVE-2026-106453 i lz4-java fra kafka-clients")
         }
     }
     // Spring Boot 4.1.1 styrer Jackson 3.1.5, som har sårbarheter fikset i 3.1.7. Jackson-BOM-en holder
     // alle Jackson-modulene på samme versjon. Fjern når Spring Boot styrer Jackson >= 3.1.7.
-    implementation(platform("tools.jackson:jackson-bom:3.3.0")) {
+    implementation(platform("tools.jackson:jackson-bom:3.3.1")) {
         because("CVE-2026-91777, CVE-2026-91776, CVE-2026-83557, CVE-2026-68497 og CVE-2026-19032 i jackson-databind 3.1.5")
     }
 }
