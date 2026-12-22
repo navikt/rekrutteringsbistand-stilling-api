@@ -4,7 +4,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     kotlin("jvm") version "2.5.0"
     kotlin("plugin.spring") version "2.5.0"
-    id("org.springframework.boot") version "4.2.0"
+    id("org.springframework.boot") version "4.2.1"
     id("io.github.ben-manes.versions") version "0.67.0" // Gir kommandoen "./gradlew dependencyUpdates" som du kan be din AI bruke ved oppgradering av avhengigheter
 }
 
@@ -43,13 +43,13 @@ dependencies {
     // Rapids & Rivers krever 9.0. Vi deklarerer samme versjon, så byggefila viser hva som faktisk kjører.
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
     implementation("tools.jackson.module:jackson-module-kotlin")
-    implementation("no.nav.security:token-validation-spring:7.1.8")
+    implementation("no.nav.security:token-validation-spring:7.1.9")
     implementation("com.github.navikt:rapids-and-rivers:2026120808331796715208")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.testcontainers:testcontainers-postgresql")
     testImplementation("org.wiremock:wiremock-standalone:3.13.3")
-    testImplementation("no.nav.security:token-validation-spring-test:7.1.8")
+    testImplementation("no.nav.security:token-validation-spring-test:7.1.9")
     testImplementation("org.springframework.boot:spring-boot-starter-webflux")
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
     testImplementation("org.awaitility:awaitility")
