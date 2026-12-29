@@ -62,7 +62,7 @@ dependencies {
     constraints {
         // kafka-clients drar inn sårbar lz4-java (4.2.1 gir 1.10.1, 4.2.2 gir 1.11.2, 4.3.1 gir 1.10.2).
         // Fjern når kafka-clients fra Spring Boot bruker lz4-java >= 1.11.4.
-        implementation("at.yawk.lz4:lz4-java:1.16.0") {
+        implementation("at.yawk.lz4:lz4-java:1.17.0") {
             because("CVE-2026-59949 og CVE-2026-106449 til CVE-2026-106453 i lz4-java fra kafka-clients")
         }
     }
