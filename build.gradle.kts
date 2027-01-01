@@ -43,13 +43,13 @@ dependencies {
     // Rapids & Rivers krever 9.0. Vi deklarerer samme versjon, så byggefila viser hva som faktisk kjører.
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
     implementation("tools.jackson.module:jackson-module-kotlin")
-    implementation("no.nav.security:token-validation-spring:7.1.10")
+    implementation("no.nav.security:token-validation-spring:7.1.11")
     implementation("com.github.navikt:rapids-and-rivers:2026120808331796715208")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.testcontainers:testcontainers-postgresql")
     testImplementation("org.wiremock:wiremock-standalone:3.13.3")
-    testImplementation("no.nav.security:token-validation-spring-test:7.1.10")
+    testImplementation("no.nav.security:token-validation-spring-test:7.1.11")
     testImplementation("org.springframework.boot:spring-boot-starter-webflux")
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
     testImplementation("org.awaitility:awaitility")
@@ -62,7 +62,7 @@ dependencies {
     constraints {
         // kafka-clients drar inn sårbar lz4-java (4.2.1 gir 1.10.1, 4.2.2 gir 1.11.2, 4.3.1 gir 1.10.2).
         // Fjern når kafka-clients fra Spring Boot bruker lz4-java >= 1.11.4.
-        implementation("at.yawk.lz4:lz4-java:1.17.0") {
+        implementation("at.yawk.lz4:lz4-java:1.17.1") {
             because("CVE-2026-59949 og CVE-2026-106449 til CVE-2026-106453 i lz4-java fra kafka-clients")
         }
     }
